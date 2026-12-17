@@ -38,9 +38,10 @@ WORKDIR /
 
 # libvulkan1: Vulkan loader
 # libxext6: required by the NVIDIA Vulkan driver injected by the NVIDIA Container Toolkit
+# libegl1: libEGL.so.1 is dynamically loaded by the NVIDIA Vulkan driver (libGLX_nvidia.so)
 # mesa-vulkan-drivers: software renderer (lavapipe), used only with ALLOW_SOFTWARE_RENDERING=true
 RUN apt-get update && apt-get install -y --no-install-recommends \
-	libvulkan1 libxext6 mesa-vulkan-drivers \
+	libvulkan1 libxext6 libegl1 mesa-vulkan-drivers \
 	&& rm -rf /var/lib/apt/lists/*
 
 ENV NVIDIA_VISIBLE_DEVICES=all
